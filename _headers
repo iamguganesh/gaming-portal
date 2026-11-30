@@ -1,0 +1,8 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://iamguganesh.github.io https://games.mysite.com; frame-src https://iamguganesh.github.io https://games.mysite.com; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; object-src 'none'
+/assets/*
+  Cache-Control: public, max-age=604800
+/src/*
+  Cache-Control: public, max-age=3600, must-revalidate
