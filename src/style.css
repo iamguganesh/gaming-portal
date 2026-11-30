@@ -3,7 +3,7 @@
 html{color-scheme:dark;-webkit-text-size-adjust:100%}
 body{font:16px/1.55 var(--sans);background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-background:url(/assets/stars-near.svg) 0 0/1600px 1600px,url(/assets/stars-far.svg) 400px 250px/1000px 1000px,
+background:url(../assets/stars-near.svg) 0 0/1600px 1600px,url(../assets/stars-far.svg) 400px 250px/1000px 1000px,
 radial-gradient(60% 45% at 10% 0,#2a2560aa,#0000),radial-gradient(50% 40% at 95% 25%,#3a265088,#0000),linear-gradient(#070918,#02030a)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}

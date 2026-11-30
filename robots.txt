@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /favorites
+
+# Replace with your real portal address
+Sitemap: https://play.mysite.com/sitemap.xml
