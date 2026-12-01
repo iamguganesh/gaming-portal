@@ -3,7 +3,7 @@ export const SITE = {
   name: "ZENON Gaming Portal",
   mainSiteUrl: "https://www.mysite.com",
   tagline: "Free fictional games by K.G.ZENON Games",
-  contactEmail: "guganeshkumar528@gmail.com",
+  contactEmail: "hello@mysite.com",
   // Only these hosts may be loaded in the player. Add every host you serve games from.
   allowedHosts: ["iamguganesh.github.io", "games.mysite.com", "localhost"],
   // How Play works: "page" = open the game on its own page (full screen, best for phones)

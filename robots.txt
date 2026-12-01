@@ -3,4 +3,4 @@ Allow: /
 Disallow: /favorites
 
 # Replace with your real portal address
-Sitemap: https://play.mysite.com/sitemap.xml
+Sitemap: https://iamguganesh.github.io/gaming-portal/sitemap.xml

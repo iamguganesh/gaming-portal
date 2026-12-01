@@ -3,6 +3,8 @@ import { SITE, GAMES } from "./games.js";
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const app = $("#app");
+const BASE = new URL(document.baseURI).pathname.replace(/\/$/, ""); // from <base href> in index.html
+const asset = (p) => (/^\/(?!\/)/.test(p || "") ? BASE + p : p);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("sp:" + k)) ?? d; } catch { return d; } },
@@ -46,14 +48,14 @@ function toggleFav(id) {
     b.setAttribute("aria-pressed", isFav(id));
     b.textContent = b.classList.contains("fav") ? (isFav(id) ? "♥" : "♡") : isFav(id) ? "♥ Saved" : "♡ Favorite";
   });
-  if (location.pathname === "/favorites") route();
+  if (location.pathname === BASE + "/favorites") route();
 }
 const markPlayed = (id) => { recent = [id, ...recent.filter((x) => x !== id)].slice(0, 12); store.set("recent", recent); };
 
 /* ---------- components ---------- */
 const card = (g) => `<article class="card">
-  <a href="/play/${esc(g.id)}" data-link>
-    <span class="thumb"><img src="${esc(g.thumbnail)}" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
+  <a href="${BASE}/play/${esc(g.id)}" data-link>
+    <span class="thumb"><img src="${esc(asset(g.thumbnail))}" alt="" width="320" height="200" loading="lazy" decoding="async"></span>
     <span class="meta"><b>${esc(g.title)}</b><small>${esc(g.categories[0] || "")}</small></span>
   </a>
   ${isNew(g) ? '<span class="tag">New</span>' : g.popular ? '<span class="tag">Popular</span>' : ""}
@@ -61,35 +63,35 @@ const card = (g) => `<article class="card">
 </article>`;
 const grid = (list, msg = "No games here yet.") => (list.length ? `<div class="grid">${list.map(card).join("")}</div>` : `<div class="empty">${msg}</div>`);
 const block = (title, body, link) => `<section class="block wrap"><div class="head"><h2>${title}</h2>${link ? `<a href="${link[0]}" data-link>${link[1]}</a>` : ""}</div>${body}</section>`;
-const chips = (g) => `<div class="chips">${g.categories.map((c) => `<a class="chip" href="/games?cat=${encodeURIComponent(c)}" data-link>${esc(c)}</a>`).join("")}</div>`;
-const notFound = (what = "page") => { document.title = `Not found – ${SITE.name}`; app.innerHTML = `<div class="wrap prose"><h1>We couldn’t find that ${what}</h1><p>It may have been moved or isn’t published.</p><p><a class="btn gold" href="/games" data-link>Browse all games</a></p></div>`; };
+const chips = (g) => `<div class="chips">${g.categories.map((c) => `<a class="chip" href="${BASE}/games?cat=${encodeURIComponent(c)}" data-link>${esc(c)}</a>`).join("")}</div>`;
+const notFound = (what = "page") => { document.title = `Not found – ${SITE.name}`; app.innerHTML = `<div class="wrap prose"><h1>We couldn’t find that ${what}</h1><p>It may have been moved or isn’t published.</p><p><a class="btn gold" href="${BASE}/games" data-link>Browse all games</a></p></div>`; };
 
 /* ---------- views ---------- */
 function home() {
   document.title = `${SITE.name} – K.G.ZENON Games | Free Fictional ZENON Browser Games`;
   const feat = all.filter((g) => g.featured);
   const slides = feat.length ? feat : byNew.slice(0, 1);
-  app.innerHTML = `<section class="intro wrap"><img src="/assets/logo.webp" width="112" height="112" alt="K.G.ZENON Games logo"><div><h1>${esc(SITE.name)}</h1><p class="mut">${esc(SITE.tagline)}. Play instantly on phone or PC.</p></div></section><div id="hero"></div>
+  app.innerHTML = `<section class="intro wrap"><img src="${BASE}/assets/logo.webp" width="112" height="112" alt="K.G.ZENON Games logo"><div><h1>${esc(SITE.name)}</h1><p class="mut">${esc(SITE.tagline)}. Play instantly on phone or PC.</p></div></section><div id="hero"></div>
     ${recent.length ? block("Continue playing", grid(recent.map((i) => byId.get(i)).filter(Boolean).slice(0, 6))) : ""}
-    ${block("Popular games", grid(all.filter((g) => g.popular).slice(0, 12)), ["/games?sort=popular", "See all"])}
-    ${block("Recently added", grid(byNew.slice(0, 12)), ["/games?sort=new", "See all"])}
+    ${block("Popular games", grid(all.filter((g) => g.popular).slice(0, 12)), [BASE + "/games?sort=popular", "See all"])}
+    ${block("Recently added", grid(byNew.slice(0, 12)), [BASE + "/games?sort=new", "See all"])}
     ${block("Categories", catGrid())}
-    ${block("More to explore", grid(byAz.slice(0, 12)), ["/games", "All games"])}`;
+    ${block("More to explore", grid(byAz.slice(0, 12)), [BASE + "/games", "All games"])}`;
   if (!all.length) return void ($("#hero").innerHTML = '<div class="wrap prose"><h1>No games yet</h1><p>Add one in <code>src/games.js</code>.</p></div>');
   let i = 0;
   const paint = () => {
     const g = slides[i];
     $("#hero").innerHTML = `<section class="hero wrap"><div><h2 class="ht">${esc(g.title)}</h2><p class="d">${esc(g.description)}</p>${chips(g)}
-      <div class="acts" style="margin-top:1.2rem"><a class="btn gold" href="/play/${esc(g.id)}" data-link>Play now</a>
+      <div class="acts" style="margin-top:1.2rem"><a class="btn gold" href="${BASE}/play/${esc(g.id)}" data-link>Play now</a>
       <button class="btn" data-fav="${esc(g.id)}" aria-pressed="${isFav(g.id)}">${isFav(g.id) ? "♥ Saved" : "♡ Favorite"}</button></div>
       ${slides.length > 1 ? `<div class="dots" role="group" aria-label="Featured games">${slides.map((s, n) => `<button data-hero="${n}" aria-label="${esc(s.title)}" ${n === i ? 'aria-current="true"' : ""}></button>`).join("")}</div>` : ""}</div>
-      <a class="frame" href="/play/${esc(g.id)}" data-link aria-label="Play ${esc(g.title)}"><img src="${esc(g.thumbnail)}" alt="" width="640" height="400" ${i === 0 ? 'fetchpriority="high"' : ""}></a></section>`;
+      <a class="frame" href="${BASE}/play/${esc(g.id)}" data-link aria-label="Play ${esc(g.title)}"><img src="${esc(asset(g.thumbnail))}" alt="" width="640" height="400" ${i === 0 ? 'fetchpriority="high"' : ""}></a></section>`;
   };
   paint();
   $("#hero").onclick = (e) => { const b = e.target.closest("[data-hero]"); if (b) { i = +b.dataset.hero; paint(); b.focus?.(); $(`[data-hero="${i}"]`)?.focus(); } };
 }
 
-const catGrid = () => cats.length ? `<div class="cats">${cats.map((c) => `<a class="cat" style="--h:${hue(c)}" href="/games?cat=${encodeURIComponent(c)}" data-link><b>${esc(c)}</b><small>${catCount.get(c)} game${catCount.get(c) > 1 ? "s" : ""}</small></a>`).join("")}</div>` : '<div class="empty">No categories yet.</div>';
+const catGrid = () => cats.length ? `<div class="cats">${cats.map((c) => `<a class="cat" style="--h:${hue(c)}" href="${BASE}/games?cat=${encodeURIComponent(c)}" data-link><b>${esc(c)}</b><small>${catCount.get(c)} game${catCount.get(c) > 1 ? "s" : ""}</small></a>`).join("")}</div>` : '<div class="empty">No categories yet.</div>';
 
 function categories() {
   document.title = `Categories – ${SITE.name}`;
@@ -113,7 +115,7 @@ function gamesView() {
     $("#count").textContent = `${list.length} game${list.length === 1 ? "" : "s"}`;
     $("#res").innerHTML = grid(list.slice(0, shown), "No games match. Try a different word or category.") + (list.length > shown ? `<div class="more"><button class="btn" id="more">Load more (${list.length - shown} left)</button></div>` : "");
     const ps = new URLSearchParams(); q && ps.set("q", q); cat && ps.set("cat", cat); sort !== "popular" && ps.set("sort", sort);
-    history.replaceState(null, "", "/games" + (ps.size ? "?" + ps : ""));
+    history.replaceState(null, "", BASE + "/games" + (ps.size ? "?" + ps : ""));
   };
   let tm;
   $("#q").oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { q = e.target.value; shown = PAGE; paint(); }, 150); };
@@ -139,7 +141,7 @@ function info(page) {
       <p>All games on ${N} are created by K.G.ZENON Games. They are not copied or taken from other creators. Many games share common ideas (a space shooter, a puzzle, a racing game), so some of our ideas may look similar to games you have seen elsewhere, but the games here are our own work.</p>
       <h2>How it works</h2>
       <p>Games only load when you press Play, so browsing the portal uses very little data. Your favorites and recently played games are saved on your own device.</p>
-      <p>New games are added regularly. Have an idea or found a problem? <a href="/contact" data-link>Get in touch</a>.</p>`],
+      <p>New games are added regularly. Have an idea or found a problem? <a href="${BASE}/contact" data-link>Get in touch</a>.</p>`],
     contact: ["Contact", `<p>We’d love to hear from you: feedback, bug reports, game ideas, or business questions.</p>
       <p>Email: ${mail}</p>
       <p>When reporting a problem, please tell us the game name, your device and browser, and what happened. We aim to reply within a few days.</p>`],
@@ -195,13 +197,13 @@ function play(id) {
   const rel = all.filter((x) => x !== g).map((x) => [x, x.categories.filter((c) => g.categories.includes(c)).length]).filter((p) => p[1]).sort((a, b) => b[1] - a[1]).slice(0, 8).map((p) => p[0]);
   const ctl = [].concat(g.controls || []);
   app.innerHTML = `<div class="wrap">
-    <div class="ph"><a class="btn" href="/games" data-link>← All games</a><h1>${esc(g.title)}</h1>
+    <div class="ph"><a class="btn" href="${BASE}/games" data-link>← All games</a><h1>${esc(g.title)}</h1>
       <button class="btn" data-fav="${esc(g.id)}" aria-pressed="${isFav(g.id)}">${isFav(g.id) ? "♥ Saved" : "♡ Favorite"}</button>
       ${asPage ? "" : '<button class="btn" id="fs">⛶ Fullscreen</button>'}</div>
     ${g.placeholder ? '<div class="note">Sample entry: this game’s URL is a placeholder. Set the real <code>gameUrl</code> in <code>src/games.js</code> and remove <code>placeholder: true</code>.</div>' : ""}
     <div class="stagebox"><div class="stage" id="stage" style="--ar:${w} / ${h};--arn:${w / h}">
       <button class="exit" id="exit" aria-label="Exit fullscreen">✕</button>
-      <div class="gate" id="gate" style="--bgimg:url('${esc(g.thumbnail)}')"><h2 style="margin:0">${esc(g.title)}</h2><button class="btn gold" id="go">▶ Play</button></div>
+      <div class="gate" id="gate" style="--bgimg:url('${esc(asset(g.thumbnail))}')"><h2 style="margin:0">${esc(g.title)}</h2><button class="btn gold" id="go">▶ Play</button></div>
     </div></div>
     ${!asPage && g.orientation !== "portrait" ? '<p class="hint land">Tip: turn your phone sideways or use Fullscreen.</p>' : ""}
     <div class="below"><div>
@@ -209,15 +211,15 @@ function play(id) {
       ${g.instructions ? `<h2>How to play</h2><p>${esc(g.instructions)}</p>` : ""}
       ${ctl.length ? `<h2>Controls</h2><ul>${ctl.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
     </div><div><h2>Details</h2>${chips(g)}</div></div>
-    <div class="pn">${prev ? `<a class="btn" href="/play/${esc(prev.id)}" data-link>← ${esc(prev.title)}</a>` : "<span></span>"}<a class="btn" href="/" data-link>Home</a>${next ? `<a class="btn" href="/play/${esc(next.id)}" data-link>${esc(next.title)} →</a>` : "<span></span>"}</div>
-  </div>${rel.length ? block("Related games", grid(rel), g.categories[0] ? [`/games?cat=${encodeURIComponent(g.categories[0])}`, `More in ${esc(g.categories[0])}`] : null) : ""}`;
+    <div class="pn">${prev ? `<a class="btn" href="${BASE}/play/${esc(prev.id)}" data-link>← ${esc(prev.title)}</a>` : "<span></span>"}<a class="btn" href="${BASE}/" data-link>Home</a>${next ? `<a class="btn" href="${BASE}/play/${esc(next.id)}" data-link>${esc(next.title)} →</a>` : "<span></span>"}</div>
+  </div>${rel.length ? block("Related games", grid(rel), g.categories[0] ? [`${BASE}/games?cat=${encodeURIComponent(g.categories[0])}`, `More in ${esc(g.categories[0])}`] : null) : ""}`;
 
   const stage = $("#stage");
   let timer;
   const clear = () => { clearTimeout(timer); stage.querySelectorAll(".layer").forEach((n) => n.remove()); };
   const fail = (msg, retry = true) => {
     clearTimeout(timer); stage.querySelector("iframe")?.remove(); clear();
-    stage.insertAdjacentHTML("beforeend", `<div class="layer" role="alert"><p>${esc(msg)}</p><div class="row">${retry ? '<button class="btn gold" id="retry">Try again</button>' : ""}${g.valid && !g.placeholder ? `<a class="btn" href="${esc(g.gameUrl)}" target="_blank" rel="noopener noreferrer">Open in new tab</a>` : ""}<a class="btn" href="/games" data-link>Other games</a></div></div>`);
+    stage.insertAdjacentHTML("beforeend", `<div class="layer" role="alert"><p>${esc(msg)}</p><div class="row">${retry ? '<button class="btn gold" id="retry">Try again</button>' : ""}${g.valid && !g.placeholder ? `<a class="btn" href="${esc(g.gameUrl)}" target="_blank" rel="noopener noreferrer">Open in new tab</a>` : ""}<a class="btn" href="${BASE}/games" data-link>Other games</a></div></div>`);
     $("#retry")?.addEventListener("click", load);
   };
   function load() {
@@ -267,10 +269,10 @@ const DESC = document.querySelector('meta[name="description"]')?.content || "";
 const setDesc = (d) => { const m = document.querySelector('meta[name="description"]'); if (m) m.content = d; };
 function route() {
   onLeave?.(); onLeave = null; setDesc(DESC);
-  const path = location.pathname;
+  const full = location.pathname, path = full.slice(BASE.length) || "/";
   const hit = routes.find(([re]) => re.test(path));
   hit ? hit[1](path.match(hit[0])) : notFound();
-  document.querySelectorAll(".menu nav a").forEach((a) => (new URL(a.href).pathname === path || (a.pathname === "/games" && path.startsWith("/play")) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  document.querySelectorAll(".menu nav a").forEach((a) => (a.pathname.replace(/\/$/, "") === full.replace(/\/$/, "") || (a.pathname === BASE + "/games" && path.startsWith("/play")) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   $("#menu").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false");
 }
 function go(url) { history.pushState(null, "", url); route(); window.scrollTo(0, 0); }
@@ -283,7 +285,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("error", (e) => { const i = e.target; if (i.tagName === "IMG" && i.src !== FALLBACK) i.src = FALLBACK; }, true);
 window.addEventListener("popstate", route);
-$("#search").onsubmit = (e) => { e.preventDefault(); const q = new FormData(e.target).get("q").trim(); go("/games" + (q ? "?q=" + encodeURIComponent(q) : "")); };
+$("#search").onsubmit = (e) => { e.preventDefault(); const q = new FormData(e.target).get("q").trim(); go(BASE + "/games" + (q ? "?q=" + encodeURIComponent(q) : "")); };
 $("#burger").onclick = () => { const o = $("#menu").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); };
 $("#brand").textContent = SITE.name;
 $("#copy").textContent = `© ${new Date().getFullYear()} ${SITE.name}. All rights reserved.`;
