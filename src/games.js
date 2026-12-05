@@ -48,5 +48,19 @@ export const GAMES = [
     instructions: "Use the joystick to move around and use throwable to deal more damage. Survive as long as possible and aim for a high score.",
     controls: ["Touch: joystick to move", "Keyboard / mouse: see the in-game help"],
     status: "published",
+  },
+  {
+    id: "rainbow-rails",
+    title: "Rainbow Rails",
+    description: "A colorful endless track switching game. switch the train based on the track colors.",
+    thumbnail: "https://iamguganesh.github.io/rainbow-rails/og-image.png",
+    gameUrl: "https://iamguganesh.github.io/rainbow-rails/",
+    categories: ["Arcade", "Puzzle"],
+    featured: true, popular: true,
+    releaseDate: "2026-12-5",
+    orientation: "portrait",
+    instructions: "Switch the train based on the track colors to avoid obstacles and reach the destination.",
+    controls: ["Touch: drag to switch tracks", "Keyboard / mouse: see the in-game help"],
+    status: "published",
   }
 ];
