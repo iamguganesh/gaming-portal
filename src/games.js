@@ -21,7 +21,7 @@ export const SITE = {
 //           placeholder (true = sample URL, player will say so instead of loading)
 export const GAMES = [
   {
-    id: "space blaster",
+    id: "space-blaster",
     title: "Space blaster",
     description: "A colorful endless 3D space shooter. Fly your ship, blast space rocks and broken satellites, build combos and climb the live leaderboard.",
     // Tip: save the game's preview image as a 640x400 WebP in assets/thumbs/ and point here for faster loading.
@@ -36,7 +36,7 @@ export const GAMES = [
     status: "published",
   },
   {
-    id: "endless shooter",
+    id: "endless-shooter",
     title: "Endless Shooter",
     description: "A endless shooter game. waves keep coming and difficulty get increase. survive and get more points and be number one in the leaderboard.",
     thumbnail: "https://iamguganesh.github.io/endless-shooter/og-image.png",
