@@ -1,6 +1,6 @@
 // ============ SITE SETTINGS ============
 export const SITE = {
-  name: "ZENON gaming universe",
+  name: "ZENON GAMING UNIVERSE",
   mainSiteUrl: "https://www.mysite.com",
   tagline: "Free fictional games by K.G.ZENON Games",
   contactEmail: "guganeshkumar528@gmail.com",
@@ -53,7 +53,7 @@ export const GAMES = [
     id: "rainbow-rails",
     title: "Rainbow Rails",
     description: "A colorful endless track switching game. switch the train based on the track colors.",
-    thumbnail: "https://iamguganesh.github.io/rainbow-rails/og-image.jpg",
+    thumbnail: "https://iamguganesh.github.io/rainbow-rails/images/og-image.jpg",
     gameUrl: "https://iamguganesh.github.io/rainbow-rails/",
     categories: ["Arcade", "Puzzle"],
     featured: true, popular: true,
