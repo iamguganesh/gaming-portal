@@ -62,5 +62,19 @@ export const GAMES = [
     instructions: "Switch the train based on the track colors to avoid obstacles and reach the destination.",
     controls: ["Touch: drag to switch tracks", "Keyboard / mouse: see the in-game help"],
     status: "published",
+  },
+  {
+    id: "skyfall-defense",
+    title: "Skyfall Defense",
+    description: "A tower defense game where you defend your base from waves of enemies falling from the sky.",
+    thumbnail: "https://iamguganesh.github.io/skyfall-defense/images/og-image.png",
+    gameUrl: "https://iamguganesh.github.io/skyfall-defense/",
+    categories: ["Strategy", "Action"],
+    featured: true, popular: true,
+    releaseDate: "2026-12-6",
+    orientation: "landscape",
+    instructions: "Place defense structures to defend your base from waves of enemies falling from the sky.",
+    controls: ["Touch: tap to place towers", "Keyboard / mouse: see the in-game help"],
+    status: "published",
   }
 ];
