@@ -67,7 +67,7 @@ export const GAMES = [
     id: "skyfall-defense",
     title: "Skyfall Defense",
     description: "A tower defense game where you defend your base from waves of enemies falling from the sky.",
-    thumbnail: "https://iamguganesh.github.io/skyfall-defense/icons/og-image.png",
+    thumbnail: "https://iamguganesh.github.io/skyfall-defense/og-image.png",
     gameUrl: "https://iamguganesh.github.io/skyfall-defense/",
     categories: ["Strategy", "Action"],
     featured: true, popular: true,
